@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengumuman Kelulusan SMKN 3 Buton Selatan</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 500px;
+        margin: 60px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    h1 {
+        color: #1e3c72;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 14px;
+        color: #666;
+    }
+
+    input {
+        width: 90%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    button {
+        background: #1e3c72;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #2a5298;
+    }
+
+    .result {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        display: none;
+    }
+
+    .lulus {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .tidak {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .footer {
+        margin-top: 20px;
+        font-size: 12px;
+        color: #aaa;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Pengumuman Kelulusan</h1>
+    <h3>SMK Negeri 3 Buton Selatan</h3>
+    <p>Masukkan Nama dan NISN untuk melihat hasil kelulusan</p>
+
+    <input type="text" id="nama" placeholder="Masukkan Nama">
+    <input type="text" id="nisn" placeholder="Masukkan NISN">
+
+    <button onclick="cekKelulusan()">Cek Kelulusan</button>
+
+    <div id="hasil" class="result"></div>
+
+    <div class="footer">© 2026 SMKN 3 Buton Selatan</div>
+</div>
+
+<script>
+const dataSiswa = [
+{nama:"Inang Saskia Ningsi", nisn:"0079058432", ttl:"Mambulu, 05 April 2007", jurusan:"Agribisnis Pengolahan Hasil Perikanan", ket:"Lulus"},
+{nama:"Nawang Kasih", nisn:"0083141733", ttl:"Mambulu, 14 Februari 2008", jurusan:"Agribisnis Pengolahan Hasil Perikanan", ket:"Tidak Lulus"},
+{nama:"Ririn Wulandari", nisn:"0066367633", ttl:"Tual, 27 Juni 2006", jurusan:"Agribisnis Pengolahan Hasil Perikanan", ket:"Lulus"},
+{nama:"Kamelia Dewi", nisn:"0082609645", ttl:"Saumolewa, 22 April 2008", jurusan:"Desain dan Produksi Busana", ket:"Lulus"},
+{nama:"Khalila Cahya Ramadhani", nisn:"0081479763", ttl:"LASALIMU, 27 September 2008", jurusan:"Desain dan Produksi Busana", ket:"Lulus"},
+{nama:"Nurafnia", nisn:"0087032292", ttl:"Lapola, 02 Juli 2008", jurusan:"Desain dan Produksi Busana", ket:"Lulus"},
+{nama:"Putri Salbia", nisn:"0095681502", ttl:"Saumolewa, 15 Mei 2009", jurusan:"Desain dan Produksi Busana", ket:"Lulus"},
+{nama:"Rahmatia", nisn:"0096658772", ttl:"Saumolewa, 13 Februari 2009", jurusan:"Desain dan Produksi Busana", ket:"Lulus"},
+{nama:"Titania Alzahira Ode", nisn:"0086049672", ttl:"Buton, 22 Mei 2008", jurusan:"Desain dan Produksi Busana", ket:"Lulus"},
+{nama:"Wa Sarfila", nisn:"0057170722", ttl:"Makolona, 05 Mei 2005", jurusan:"Desain dan Produksi Busana", ket:"Lulus"},
+{nama:"Afjar R. Kayratu", nisn:"0079637613", ttl:"Mambulu Selatan, 06 September 2006", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"Al Faruq Janwar La Musa", nisn:"0088032550", ttl:"Maluku Tengah, 04 Januari 2008", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"Chaerul Pratama", nisn:"0086982810", ttl:"Saumolewa, 22 September 2008", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"Fahul Tomsan", nisn:"0077276726", ttl:"Uwebonto, 22 Juni 2007", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"Farel Saputra", nisn:"0084055580", ttl:"Lapola, 24 Maret 2008", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"Fazran", nisn:"0085911897", ttl:"Lapola, 11 Juni 2008", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"Fikar", nisn:"0078512575", ttl:"Makolona, 30 Oktober 2007", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"L.M. Gugun Febriano", nisn:"0084504042", ttl:"Mambulu Selatan, 17 Februari 2008", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"La Arfan Diandra", nisn:"0071098986", ttl:"Wawulaka, 27 Juni 2007", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"La Ode Iswan", nisn:"0088080259", ttl:"Lapola, 23 Maret 2008", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"La Ode Reza Febrian", nisn:"0097372935", ttl:"Saumolewa, 03 Februari 2009", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"Luth Rafiiq", nisn:"0083784342", ttl:"Timika, 08 September 2008", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"Muh. Prayoga", nisn:"0084936140", ttl:"Mangkurawang, 27 Oktober 2008", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"Nurdiyansyah", nisn:"0077244556", ttl:"Samarinda, 14 Juli 2007", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"Rafly Nur", nisn:"0069009904", ttl:"Mambulu, 11 Oktober 2007", jurusan:"Teknik Sepeda Motor", ket:"Lulus"},
+{nama:"Zulham", nisn:"0079915507", ttl:"Wawulaka, 24 Agustus 2007", jurusan:"Teknik Sepeda Motor", ket:"Lulus"}
+];
+
+function cekKelulusan() {
+    let nama = document.getElementById("nama").value.toLowerCase();
+    let nisn = document.getElementById("nisn").value;
+    let hasil = document.getElementById("hasil");
+
+    let siswa = dataSiswa.find(s => 
+        s.nama.toLowerCase() === nama && s.nisn === nisn
+    );
+
+    if (siswa) {
+        hasil.style.display = "block";
+        hasil.className = "result " + (siswa.ket === "Lulus" ? "lulus" : "tidak");
+
+        hasil.innerHTML = `
+            <h3>${siswa.nama}</h3>
+            <p>${siswa.ttl}</p>
+            <p>${siswa.jurusan}</p>
+            <h2>${siswa.ket}</h2>
+        `;
+    } else {
+        hasil.style.display = "block";
+        hasil.className = "result tidak";
+        hasil.innerHTML = "<h3>Data tidak ditemukan</h3>";
+    }
+}
+</script>
+
+</body>
+</html>
